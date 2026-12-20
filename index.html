@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Мобильный шахматный анализатор для учебных позиций и разбора завершённых партий.">
+  <title>Chess Study</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">STOCKFISH · ШАХМАТНЫЙ АНАЛИЗ</div>
+      <h1>Chess Study</h1>
+      <p>Разбирай позиции и завершённые партии на телефоне.</p>
+    </header>
+
+    <section class="panel">
+      <label for="fen">Позиция FEN</label>
+      <textarea id="fen" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
+      <div class="actions">
+        <button id="reset" class="secondary" type="button">Начальная позиция</button>
+        <button id="analyze" class="primary" type="button">Анализировать</button>
+      </div>
+      <p class="hint">Вставь FEN из учебной позиции или завершённой партии. Анализ выполняется на устройстве.</p>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="result-title">
+        <h2>Анализ</h2>
+        <span id="status" class="status">Движок не запущен</span>
+      </div>
+      <div class="metrics">
+        <div><span>Лучший ход</span><strong id="bestmove">—</strong></div>
+        <div><span>Оценка</span><strong id="evaluation">—</strong></div>
+        <div><span>Глубина</span><strong id="depth">—</strong></div>
+      </div>
+      <div class="pv-wrap">
+        <div class="pv-label">Основной вариант</div>
+        <p id="pv">Здесь появится рассчитанная последовательность ходов.</p>
+      </div>
+      <button id="stop" class="stop" type="button" disabled>Остановить анализ</button>
+    </section>
+
+    <footer>
+      <p>Инструмент для самостоятельного изучения шахмат и разбора завершённых партий. Не используй подсказки движка во время рейтинговой игры.</p>
+      <p>Stockfish загружается отдельно при первом запуске; требуется интернет.</p>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
