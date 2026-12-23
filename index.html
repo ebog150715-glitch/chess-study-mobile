@@ -1,54 +1,32 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <meta name="description" content="Мобильный шахматный анализатор для учебных позиций и разбора завершённых партий.">
-  <title>Chess Study</title>
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./style.css">
-</head>
-<body>
-  <main class="app">
-    <header class="hero">
-      <div class="eyebrow">STOCKFISH · ШАХМАТНЫЙ АНАЛИЗ</div>
-      <h1>Chess Study</h1>
-      <p>Разбирай позиции и завершённые партии на телефоне.</p>
-    </header>
-
-    <section class="panel">
-      <label for="fen">Позиция FEN</label>
-      <textarea id="fen" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</textarea>
-      <div class="actions">
-        <button id="reset" class="secondary" type="button">Начальная позиция</button>
-        <button id="analyze" class="primary" type="button">Анализировать</button>
-      </div>
-      <p class="hint">Вставь FEN из учебной позиции или завершённой партии. Анализ выполняется на устройстве.</p>
-    </section>
-
-    <section class="panel" aria-live="polite">
-      <div class="result-title">
-        <h2>Анализ</h2>
-        <span id="status" class="status">Движок не запущен</span>
-      </div>
-      <div class="metrics">
-        <div><span>Лучший ход</span><strong id="bestmove">—</strong></div>
-        <div><span>Оценка</span><strong id="evaluation">—</strong></div>
-        <div><span>Глубина</span><strong id="depth">—</strong></div>
-      </div>
-      <div class="pv-wrap">
-        <div class="pv-label">Основной вариант</div>
-        <p id="pv">Здесь появится рассчитанная последовательность ходов.</p>
-      </div>
-      <button id="stop" class="stop" type="button" disabled>Остановить анализ</button>
-    </section>
-
-    <footer>
-      <p>Инструмент для самостоятельного изучения шахмат и разбора завершённых партий. Не используй подсказки движка во время рейтинговой игры.</p>
-      <p>Stockfish загружается отдельно при первом запуске; требуется интернет.</p>
-    </footer>
-  </main>
-  <script src="./app.js"></script>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#172b35"><title>Острова мелодии</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142b36;color:#fff;font:16px Trebuchet MS,Arial;overflow:hidden}.game{height:100dvh;min-height:500px;display:grid;grid-template-rows:58px 1fr 76px;background:linear-gradient(#72c5d0 0%,#b5e5bd 45%,#376c54 100%)}header{display:flex;align-items:center;justify-content:space-around;background:#193e48dd;border-bottom:3px solid #e8c66c;font-weight:bold}.res{background:#285b56;border:2px solid #d6bd68;border-radius:20px;padding:7px 12px}.stage{position:relative;overflow:hidden;background:linear-gradient(#80cbd4 0 42%,#c4e7a0 42% 60%,#6eaa64 60%)}.sun{position:absolute;right:9%;top:7%;width:70px;height:70px;background:#ffe68a;border-radius:50%;box-shadow:0 0 45px #fff3a5}.cloud{position:absolute;background:#fff9;border-radius:50px;width:130px;height:30px;top:17%;left:10%;filter:blur(1px)}.island{position:absolute;bottom:-12%;left:-10%;width:120%;height:56%;background:radial-gradient(ellipse at 50% 0%,#a4d66f,#4c945a 65%,#32634e);border-radius:50% 50% 0 0;border-top:12px solid #d5bd79;box-shadow:inset 0 18px 22px #ffffff38}.path{position:absolute;bottom:10%;left:24%;width:52%;height:24%;border:18px solid #c5a36d;border-bottom:0;border-radius:50% 50% 0 0;opacity:.8}.decor{position:absolute;bottom:34%;font-size:45px;filter:drop-shadow(0 5px 2px #31583a)}.tree{left:8%}.rock{right:7%}.monster{position:absolute;bottom:28%;width:112px;height:140px;cursor:pointer;transition:transform .2s;filter:drop-shadow(0 8px 4px #234d3b88)}.monster:active{transform:scale(1.12)}.monster svg{width:100%;height:100%;overflow:visible}.m1{left:28%}.m2{left:49%;bottom:30%;transform:scale(.88)}.m3{left:69%;bottom:27%;transform:scale(1.06)}.bubble{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#fff;color:#28434a;border-radius:15px;padding:4px 9px;font-weight:bold;font-size:13px;white-space:nowrap}.panel{position:absolute;top:12px;left:12px;background:#173c42d9;border:2px solid #e3c36b;border-radius:14px;padding:10px;max-width:220px}.panel button,.actions button,.modal button{border:0;border-radius:12px;padding:10px;background:#f3c75e;color:#45331a;font-weight:bold;cursor:pointer}.actions{display:flex;align-items:center;justify-content:space-around;background:#193e48;border-top:3px solid #e8c66c}.actions button{min-width:60px;height:56px;background:#286b61;color:white;border:2px solid #c6b36a}.actions span{display:block;font-size:22px}.modal{position:absolute;inset:8% 5%;z-index:5;background:#183e45f5;border:3px solid #e8c66c;border-radius:22px;padding:18px;overflow:auto;box-shadow:0 10px 40px #10242acc}.modal h2{margin-top:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}.card{background:#ffffff18;border:1px solid #ffffff44;border-radius:14px;padding:10px;text-align:center}.card svg{width:80px;height:90px}.card button{margin:4px}.close{float:right;background:#b75b4b!important;color:white!important}.muted{color:#d1e5d7;font-size:13px}.progress{height:9px;background:#345e56;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:#f4cd60;width:0}.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#142f36;padding:10px 18px;border-radius:18px;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1}
+@media(max-height:560px){header{height:45px}.game{grid-template-rows:45px 1fr 62px}.monster{bottom:22%;width:90px;height:112px}.actions button{height:48px;padding:5px}}
+</style></head><body><div class="game"><header><b>🎵 ОСТРОВА МЕЛОДИИ</b><div class="res">🪙 <b id="coins">1200</b></div><div class="res">💎 <b id="gems">15</b></div><div class="res">🍞 <b id="food">80</b></div><div class="res">⭐ Ур. <b id="level">1</b></div></header>
+<main class="stage"><div class="sun"></div><div class="cloud"></div><div class="island"></div><div class="path"></div><div class="decor tree">🌳</div><div class="decor rock">🪨</div><div class="panel"><b id="islandName">Зелёный остров</b><p class="muted" id="hint">Твои монстры создают мелодию и приносят монеты.</p><div class="progress"><i id="xpbar"></i></div><small id="xptext">Опыт: 0 / 100</small></div>
+<div class="monster m1" onclick="collect(0)"><div class="bubble" id="note0">♪</div><svg viewBox="0 0 120 150"><ellipse cx="60" cy="130" rx="39" ry="9" fill="#315c46" opacity=".4"/><path d="M25 67 Q12 24 37 39 L48 57 Q63 18 80 37 L83 61 Q111 49 103 83 L96 119 Q60 145 26 119Z" fill="#efb84d" stroke="#754c35" stroke-width="4"/><ellipse cx="46" cy="82" rx="8" ry="11" fill="white"/><ellipse cx="76" cy="82" rx="8" ry="11" fill="white"/><circle cx="48" cy="84" r="4" fill="#263c42"/><circle cx="74" cy="84" r="4" fill="#263c42"/><path d="M48 105 Q60 116 74 104" fill="none" stroke="#633c36" stroke-width="4" stroke-linecap="round"/><path d="M37 39 L28 17 L51 31 M80 37 L94 13 L91 49" fill="#e58b48" stroke="#754c35" stroke-width="4"/></svg></div>
+<div class="monster m2" onclick="collect(1)"><div class="bubble" id="note1">♫</div><svg viewBox="0 0 120 150"><ellipse cx="60" cy="130" rx="39" ry="9" fill="#315c46" opacity=".4"/><path d="M23 70 Q10 37 34 31 Q60 17 86 34 Q110 45 97 91 L91 119 Q60 143 28 119Z" fill="#79c8d0" stroke="#315b66" stroke-width="4"/><path d="M38 40 Q23 8 48 26 L58 37 M76 37 Q101 4 91 45" fill="#438eaa" stroke="#315b66" stroke-width="4"/><ellipse cx="45" cy="81" rx="8" ry="10" fill="white"/><ellipse cx="76" cy="81" rx="8" ry="10" fill="white"/><circle cx="46" cy="83" r="4"/><circle cx="74" cy="83" r="4"/><ellipse cx="61" cy="105" rx="12" ry="8" fill="#315b66"/><path d="M42 113 Q60 125 80 112" fill="none" stroke="#315b66" stroke-width="3"/></svg></div>
+<div class="monster m3" onclick="collect(2)"><div class="bubble" id="note2">♬</div><svg viewBox="0 0 120 150"><ellipse cx="60" cy="130" rx="39" ry="9" fill="#315c46" opacity=".4"/><path d="M21 71 Q15 35 44 38 Q60 16 81 39 Q107 39 100 80 L91 119 Q60 145 29 119Z" fill="#b68bd4" stroke="#5d4778" stroke-width="4"/><path d="M35 42 Q19 10 43 23 L56 42 M83 42 Q106 12 96 53" fill="#916ab9" stroke="#5d4778" stroke-width="4"/><ellipse cx="45" cy="82" rx="8" ry="10" fill="white"/><ellipse cx="76" cy="82" rx="8" ry="10" fill="white"/><circle cx="47" cy="83" r="4"/><circle cx="74" cy="83" r="4"/><path d="M46 107 Q61 118 76 105" fill="none" stroke="#5d4778" stroke-width="4"/><circle cx="60" cy="58" r="7" fill="#f3d16a"/></svg></div></main>
+<nav class="actions"><button onclick="openShop()"><span>🥚</span>Магазин</button><button onclick="openBreed()"><span>🧬</span>Разведение</button><button onclick="openBakery()"><span>🍞</span>Пекарня</button><button onclick="feedAll()"><span>🍎</span>Кормить</button><button onclick="openMap()"><span>🏝️</span>Острова</button><button onclick="openTasks()"><span>📜</span>Задания</button></nav></div><div id="overlay"></div><div class="toast" id="toast"></div>
+<script>
+let s=JSON.parse(localStorage.getItem('melodySave')||'null')||{coins:1200,gems:15,food:80,level:1,xp:0,eggs:0,inventory:['Громик','Капелька','Листик'],island:0,last:Date.now(),bake:0,baked:0,breed:0};
+const species=[['Громик','⚡','sound'],['Капелька','💧','water'],['Листик','🍃','leaf'],['Барабанчик','🥁','beat'],['Искорка','✨','spark'],['Трубач','🎺','brass'],['Пузырёк','🫧','bubble'],['Рогач','🎶','horn']];
+const islands=['Зелёный остров','Облачный остров','Кристальный остров'];function save(){s.last=Date.now();localStorage.setItem('melodySave',JSON.stringify(s));render()}
+function render(){coins.textContent=Math.floor(s.coins);gems.textContent=s.gems;food.textContent=s.food;level.textContent=s.level;xpbar.style.width=(s.xp%100)+'%';xptext.textContent='Опыт: '+s.xp%100+' / 100';islandName.textContent=islands[s.island]}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+function collect(i){let n=15+s.level*4; s.coins+=n;s.xp+=4; if(s.xp>=100){s.level++;s.xp-=100;toast('Новый уровень! Ур. '+s.level)}else toast('Собрано '+n+' монет!');save();let b=document.getElementById('note'+i);b.textContent='+'+n+' 🪙';setTimeout(()=>b.textContent=['♪','♫','♬'][i],900)}
+function modal(title,body){overlay.innerHTML='<section class="modal"><button class="close" onclick="closeModal()">Закрыть ✕</button><h2>'+title+'</h2>'+body+'</section>'}function closeModal(){overlay.innerHTML=''}
+function openShop(){modal('Магазин монстров','<p class="muted">Выбирай новых музыкальных существ. Редкие и эпические формы стоят дороже.</p><div class="cards">'+species.map((a,i)=>'<div class="card"><div style="font-size:40px">'+a[1]+'</div><b>'+a[0]+'</b><p>Обычный · '+(180+i*35)+' 🪙</p><button onclick="buy('+i+',0)">Купить</button><p>Редкий · 4 💎</p><button onclick="buy('+i+',1)">Редкий</button></div>').join('')+'</div>')}
+function buy(i,rare){let cost=rare?4:180+i*35;if(rare?s.gems<cost:s.coins<cost){toast('Не хватает ресурсов');return}if(rare)s.gems-=cost;else s.coins-=cost;s.inventory.push(species[i][0]+(rare?' (редкий)':''));s.xp+=10;save();toast('Монстр куплен!')}
+function openBreed(){modal('Питомник','<p>Выбери двух монстров для получения яйца.</p><div class="cards"><div class="card"><b>Родитель 1</b><select id="p1">'+s.inventory.map((x,i)=>'<option>'+x+'</option>').join('')+'</select></div><div class="card"><b>Родитель 2</b><select id="p2">'+s.inventory.map((x,i)=>'<option>'+x+'</option>').join('')+'</select></div></div><p id="breedInfo">Время выведения: 30 секунд</p><button onclick="breed()">Начать разведение · 100 🪙</button><p>Яиц готово: '+s.eggs+'</p><button onclick="hatch()">Перенести яйцо в инкубатор / вылупить</button>')}
+function breed(){if(s.coins<100){toast('Не хватает монет');return}s.coins-=100;s.breed=Date.now()+30000;save();closeModal();toast('Разведение началось! Через 30 секунд забери яйцо.');setTimeout(()=>{if(s.breed&&Date.now()>=s.breed){s.eggs++;s.breed=0;save();toast('Яйцо готово в питомнике!')}},30100)}
+function hatch(){if(s.eggs<1){toast('Пока нет готовых яиц');return}s.eggs--;let n=species[Math.floor(Math.random()*species.length)][0];s.inventory.push(n);s.xp+=15;save();openBreed();toast('Вылупился '+n+'!')}
+function openBakery(){modal('Пекарня','<p>Пеки корм, чтобы повышать уровень монстров.</p><div class="cards"><div class="card"><h3>🍪 Маленькая порция</h3><p>40 🪙 · +20 еды</p><button onclick="bake(40,20,10)">Печь</button></div><div class="card"><h3>🥧 Средняя порция</h3><p>100 🪙 · +60 еды</p><button onclick="bake(100,60,20)">Печь</button></div><div class="card"><h3>🎂 Большая порция</h3><p>220 🪙 · +150 еды</p><button onclick="bake(220,150,35)">Печь</button></div></div><p>В запасе еды: '+s.food+'</p>')}
+function bake(c,f,t){if(s.coins<c){toast('Не хватает монет');return}s.coins-=c;s.bake=Date.now()+t*1000;s.baked=f;save();closeModal();toast('Печь работает: '+t+' сек.');setTimeout(()=>{if(s.bake&&Date.now()>=s.bake){s.food+=s.baked;s.bake=0;s.baked=0;save();toast('Корм готов!')}},t*1000+100)}
+function feedAll(){if(s.food<10){toast('Сначала испеки корм');return}s.food-=10*s.inventory.length;s.level+=Math.floor(s.inventory.length/3);s.xp+=12;save();toast('Монстры сыты и стали сильнее!')}
+function openMap(){modal('Карта островов','<div class="cards">'+islands.map((n,i)=>'<div class="card"><h3>🏝️ '+n+'</h3><p>'+(i===0?'Открыт':i===1?'Открывается за 800 монет':'Открывается за 5 алмазов')+'</p><button onclick="travel('+i+')">'+(i===s.island?'Здесь': 'Перейти')+'</button></div>').join('')+'</div>')}
+function travel(i){if(i===s.island){closeModal();return}if(i===1&&s.island!==1){if(s.coins<800){toast('Нужно 800 монет');return}s.coins-=800}else if(i===2){if(s.gems<5){toast('Нужно 5 алмазов');return}s.gems-=5}s.island=i;save();closeModal();toast('Добро пожаловать: '+islands[i])}
+function openTasks(){modal('Задания','<div class="card"><h3>🎵 Собери монеты</h3><p>Нажми на монстров 5 раз.</p><button onclick="closeModal()">Продолжить</button></div><div class="card"><h3>🥚 Выведи нового монстра</h3><p>Используй питомник.</p></div><div class="card"><h3>🍞 Испеки корм</h3><p>Приготовь любую порцию.</p></div><p>Коллекция: '+s.inventory.length+' монстров.</p>')}
+setInterval(()=>{let elapsed=Math.min(60,(Date.now()-s.last)/1000);if(elapsed>0){s.coins+=elapsed*(s.inventory.length*0.18);s.last=Date.now();localStorage.setItem('melodySave',JSON.stringify(s));render()}if(s.breed&&Date.now()>=s.breed){s.eggs++;s.breed=0;save();toast('Яйцо готово!')}if(s.bake&&Date.now()>=s.bake){s.food+=s.baked;s.bake=0;s.baked=0;save();toast('Корм готов!')}},1000);render();
+</script></body></html>
